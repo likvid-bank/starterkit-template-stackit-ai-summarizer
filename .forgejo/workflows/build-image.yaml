@@ -38,7 +38,9 @@ jobs:
         env:
           IMAGE_TAG: ${{ github.sha }}
           GIT_SHA: ${{ github.sha }}
-          IMAGE_CACHE_REPOSITORY: ${{ vars.HARBOR_REGISTRY }}/${{ vars.HARBOR_PROJECT }}/${{ vars.APP_NAME }}-cache
+          # The cache tag lives in the app's own repository, so pushing it only adds a manifest: its
+          # layers are already there. A separate repository took a second upload of every layer.
+          IMAGE_CACHE_REPOSITORY: ${{ vars.HARBOR_REGISTRY }}/${{ vars.HARBOR_PROJECT }}/${{ vars.APP_NAME }}
           # Pulling the base image from a public registry is slow from this runner and has caused
           # build_image timeouts. Harbor sits next to the runner. The platform team mirrors the
           # image into Harbor manually, once per tag.

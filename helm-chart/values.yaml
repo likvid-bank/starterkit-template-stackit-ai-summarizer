@@ -40,10 +40,12 @@ livenessProbe:
   initialDelaySeconds: 10
   periodSeconds: 10
 
+# The app starts in about a second. Probing readiness early and often lets `helm --wait` return
+# as soon as the new pod serves.
 readinessProbe:
   path: /health
-  initialDelaySeconds: 5
-  periodSeconds: 5
+  initialDelaySeconds: 1
+  periodSeconds: 2
 
 podAnnotations: {}
 podLabels: {}
